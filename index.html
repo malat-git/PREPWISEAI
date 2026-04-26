@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepWise AI | Scholar Hub</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--bg:#05070a;--card:rgba(17,25,40,0.95);--accent:#00d2ff;--pink:#ff007a;--green:#00ff88;--gold:#ffd700;--purple:#a855f7;--text:#ffffff;--border:rgba(255,255,255,0.1);}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;}
+.view-section{display:none;width:100%;min-height:100vh;}
+.view-active{display:block!important;}
+.hidden{display:none!important;}
+
+/* Splash */
+#view-splash{position:fixed;inset:0;background:radial-gradient(circle at center,#1e1b4b,#05070a);z-index:100000;flex-direction:column;justify-content:center;align-items:center;}
+#view-splash.view-active{display:flex!important;}
+.logo-text{font-size:4rem;font-weight:900;background:linear-gradient(45deg,var(--pink),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.splash-sub{letter-spacing:10px;opacity:0.7;margin-top:14px;font-size:0.85rem;}
+.splash-sub{letter-spacing:10px;opacity:0.7;margin-top:14px;font-size:0.85rem;}
+.splash-btn{margin-top:50px;padding:18px 60px;font-size:1.1rem;border-radius:14px;background:linear-gradient(45deg,var(--accent),#0055ff);color:white;border:none;cursor:pointer;font-weight:bold;transition:0.3s;}
+.splash-btn:hover{transform:scale(1.04);box-shadow:0 0 25px var(--accent);}
+
+/* Nav */
+nav{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(5,7,10,0.92);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;backdrop-filter:blur(15px);}
+.nav-logo{cursor:pointer;font-size:1.15rem;font-weight:900;}
+.stat-pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.stat-pill{background:var(--card);padding:7px 14px;border-radius:30px;border:1px solid var(--accent);font-weight:800;font-size:0.76rem;display:flex;align-items:center;gap:6px;}
+.icon-btn{background:none;border:1px solid var(--border);color:white;border-radius:50%;width:38px;height:38px;cursor:pointer;transition:0.3s;}
+.icon-btn:hover{border-color:var(--accent);}
+
+/* Layout */
+.container{max-width:1200px;margin:28px auto;padding:0 20px;}
+.glass-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;transition:0.3s;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+/* Tool Cards */
+.tool-card{text-align:center;cursor:pointer;border:1px solid var(--border);border-radius:22px;padding:26px 16px;transition:0.3s;}
+.tool-card:hover{border-color:var(--accent);background:rgba(0,210,255,0.05);transform:translateY(-3px);}
+.tool-card i{font-size:2.1rem;margin-bottom:12px;background:linear-gradient(var(--pink),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block;}
+.tool-card h3{font-size:0.95rem;margin-bottom:4px;}
+.tool-card p{font-size:0.7rem;opacity:0.5;}
+
+/* Tips */
+.tip-item{background:rgba(255,255,255,0.03);padding:14px;border-radius:14px;border-left:4px solid var(--accent);}
+.tip-item h4{font-size:0.82rem;color:var(--accent);margin-bottom:3px;}
+.tip-item p{font-size:0.72rem;opacity:0.7;line-height:1.5;}
+.tip-num{font-size:0.65rem;color:var(--pink);font-weight:900;margin-bottom:3px;}
+.tips-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:10px;}
+.tips-nav button{padding:9px 22px;font-size:0.82rem;}
+.tips-page-info{font-size:0.83rem;opacity:0.6;}
+
+/* Forms */
+label{font-size:0.8rem;opacity:0.7;display:block;margin-top:11px;}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:11px;color:white;outline:none;font-size:0.9rem;transition:0.2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+select option{background:#1a2035;}
+button{background:linear-gradient(45deg,var(--accent),#0055ff);color:white;border:none;padding:12px 22px;border-radius:11px;cursor:pointer;font-weight:bold;transition:0.3s;font-size:0.9rem;}
+button:hover{transform:scale(1.03);box-shadow:0 0 18px var(--accent);}
+.back-btn{background:rgba(255,255,255,0.08);border:1px solid var(--border);margin-bottom:18px;display:inline-block;}
+.back-btn:hover{background:rgba(255,255,255,0.15);box-shadow:none;transform:none;}
+
+/* Charts */
+.chart-wrap{background:white;padding:18px;border-radius:18px;margin-top:14px;}
+
+/* Toast */
+#toast-box{position:fixed;top:82px;right:18px;z-index:100000;width:310px;pointer-events:none;}
+.toast{background:#1a1f2e;border-left:5px solid var(--pink);padding:16px;border-radius:14px;margin-bottom:11px;box-shadow:0 12px 35px rgba(0,0,0,0.6);animation:slideIn 0.4s ease forwards;}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* Page title */
+.page-title{font-size:1.65rem;font-weight:900;margin-bottom:5px;}
+.page-sub{opacity:0.5;font-size:0.82rem;margin-bottom:24px;}
+
+/* Mission */
+.mission-card{background:var(--card);border-radius:15px;padding:15px 18px;margin-top:11px;border-left:6px solid;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.m-name{font-weight:700;font-size:0.92rem;}
+.m-meta{font-size:0.72rem;opacity:0.6;margin-top:3px;}
+.m-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.proof-btn{padding:8px 13px;font-size:0.76rem;border-radius:9px;background:rgba(255,255,255,0.1);border:1px solid var(--border);}
+.proof-btn:hover{background:rgba(255,255,255,0.2);box-shadow:none;transform:none;}
+.done-btn{padding:8px 15px;font-size:0.76rem;border-radius:9px;}
+.done-btn:disabled{opacity:0.35;cursor:not-allowed;transform:none;box-shadow:none;}
+.proof-badge{font-size:0.68rem;background:rgba(0,255,136,0.12);border:1px solid var(--green);color:var(--green);padding:3px 9px;border-radius:20px;}
+
+/* Risk */
+.risk-box{padding:24px;border-radius:17px;text-align:center;margin-top:18px;border:2px solid;}
+.risk-score{font-size:3.2rem;font-weight:900;}
+
+/* Flashcard */
+.fc-scene{perspective:1000px;width:100%;max-width:400px;height:220px;margin:0 auto 18px;cursor:pointer;}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform 0.6s;transform-style:preserve-3d;}
+.fc-scene.flipped .fc-inner{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;}
+.fc-front{background:linear-gradient(135deg,#0d1b3e,#1a2a5e);border:2px solid var(--accent);}
+.fc-back{background:linear-gradient(135deg,#1a0d3e,#2a1a5e);border:2px solid var(--purple);transform:rotateY(180deg);}
+.card-label{font-size:0.68rem;opacity:0.5;text-transform:uppercase;letter-spacing:2px;margin-bottom:9px;}
+.card-text{font-size:1rem;font-weight:600;line-height:1.5;}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;}
+.fc-nav button{padding:9px 20px;font-size:0.8rem;}
+.fc-count{font-size:0.83rem;opacity:0.6;}
+.fc-list{max-height:240px;overflow-y:auto;margin-top:12px;}
+.fc-item{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:11px;padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.fc-del{background:rgba(255,0,122,0.2);border:1px solid var(--pink);color:var(--pink);padding:5px 10px;font-size:0.72rem;border-radius:7px;}
+.fc-del:hover{background:rgba(255,0,122,0.35);transform:none;box-shadow:none;}
+
+/* Quiz */
+.quiz-opt{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:13px 17px;margin:8px 0;cursor:pointer;transition:0.2s;font-size:0.88rem;text-align:left;width:100%;}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(0,210,255,0.06);}
+.quiz-opt.correct{border-color:var(--green);background:rgba(0,255,136,0.1);pointer-events:none;}
+.quiz-opt.wrong{border-color:var(--pink);background:rgba(255,0,122,0.1);pointer-events:none;}
+.quiz-opt.reveal{border-color:var(--green);background:rgba(0,255,136,0.06);pointer-events:none;}
+.qprog-wrap{height:7px;background:rgba(255,255,255,0.07);border-radius:10px;margin-bottom:18px;overflow:hidden;}
+.qprog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:10px;transition:width 0.4s;}
+.quiz-q{font-size:0.97rem;font-weight:700;margin-bottom:16px;line-height:1.55;}
+.score-big{font-size:3.8rem;font-weight:900;background:linear-gradient(45deg,var(--gold),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.loading-dot::after{content:'...';animation:ldot 1.2s steps(3,end) infinite;}
+@keyframes ldot{0%,100%{content:'.';}33%{content:'..';}66%{content:'...';}  }
+
+/* Badges */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:13px;margin-top:15px;}
+.badge-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:15px;padding:17px;text-align:center;transition:0.3s;}
+.badge-card.earned{border-color:var(--gold);background:rgba(255,215,0,0.07);}
+.badge-emoji{font-size:2rem;display:block;margin-bottom:7px;filter:grayscale(1);opacity:0.3;}
+.badge-card.earned .badge-emoji{filter:none;opacity:1;}
+.badge-name{font-size:0.76rem;font-weight:700;margin-bottom:2px;}
+.badge-desc{font-size:0.66rem;opacity:0.5;}
+.badge-card.earned .badge-name{color:var(--gold);}
+
+/* AI Chat */
+#ai-btn{position:fixed;bottom:28px;right:28px;z-index:9999;width:60px;height:60px;border-radius:50%;font-size:1.4rem;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#0055ff,var(--accent));border:none;color:white;cursor:pointer;animation:pglow 2.5s infinite;}
+@keyframes pglow{0%,100%{box-shadow:0 0 14px var(--accent);}50%{box-shadow:0 0 32px var(--accent);}}
+#ai-win{position:fixed;bottom:100px;right:28px;width:340px;height:440px;background:#0e1525;border:1px solid var(--accent);border-radius:22px;z-index:9999;flex-direction:column;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,0.7);display:none;}
+#ai-win.open{display:flex;}
+.ai-hdr{padding:13px 17px;background:linear-gradient(90deg,#0055ff22,#00d2ff22);border-bottom:1px solid var(--border);font-weight:900;font-size:0.88rem;display:flex;align-items:center;gap:9px;}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+#ai-feed{flex:1;overflow-y:auto;padding:13px;font-size:0.81rem;display:flex;flex-direction:column;gap:9px;}
+#ai-feed::-webkit-scrollbar{width:3px;}
+#ai-feed::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+.msg-bot{align-self:flex-start;background:rgba(0,210,255,0.1);border:1px solid rgba(0,210,255,0.2);padding:9px 13px;border-radius:0 13px 13px 13px;max-width:92%;line-height:1.5;}
+.msg-user{align-self:flex-end;background:rgba(255,0,122,0.15);border:1px solid rgba(255,0,122,0.2);padding:9px 13px;border-radius:13px 0 13px 13px;max-width:92%;}
+.ai-row{display:flex;gap:7px;padding:9px 11px;border-top:1px solid var(--border);}
+.ai-row input{margin:0;flex:1;padding:9px 13px;border-radius:18px;}
+.ai-row button{padding:9px 15px;border-radius:18px;font-size:0.8rem;}
+
+/* Manual */
+.manual-section{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;}
+.manual-section h3{margin-bottom:12px;display:flex;align-items:center;gap:9px;font-size:1rem;}
+.manual-section ol,.manual-section ul{padding-left:20px;font-size:0.82rem;line-height:2;opacity:0.85;}
+.ms-step{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+.ms-step-item{background:rgba(0,210,255,0.06);padding:13px;border-radius:13px;text-align:center;}
+</style>
+</head>
+<body>
+<div id="toast-box"></div>
+
+<!-- SPLASH -->
+<div id="view-splash" class="view-section view-active">
+  <h1 class="logo-text">PrepWise AI</h1>
+  <p class="splash-sub">SCHOLAR HUB</p>
+  <button class="splash-btn" onclick="navView('view-login')">INITIATE ACCESS</button>
+</div>
+
+<!-- LOGIN -->
+<div id="view-login" class="view-section">
+  <div class="container" style="max-width:430px;margin-top:70px;">
+    <div class="glass-card">
+      <h2 style="text-align:center;margin-bottom:22px;font-size:1.4rem;">Create Scholar Profile</h2>
+      <label>Full Name</label><input type="text" id="log-name" placeholder="John Doe">
+      <label>Username</label><input type="text" id="log-user" placeholder="john_pro">
+      <label>Institutional Email</label><input type="email" id="log-email" placeholder="john@college.edu">
+      <label>Institution Type</label>
+      <select id="log-type">
+        <option>University / College</option>
+        <option>Secondary School</option>
+      </select>
+      <button onclick="handleLogin()" style="width:100%;margin-top:16px;padding:15px;">ENTER DASHBOARD</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="view-main" class="view-section">
+  <nav>
+    <div class="nav-logo" onclick="showSec('dash')">PREPWISE <span style="color:var(--accent)">AI</span></div>
+    <div class="stat-pills">
+      <div class="stat-pill">👑 LVL <span id="user-lvl">1</span></div>
+      <div class="stat-pill">💰 <span id="user-gold">0</span> Gold</div>
+      <div class="stat-pill">🏆 <span id="user-badges">0</span> Badges</div>
+      <button class="icon-btn" onclick="showSec('profile')"><i class="fas fa-user-graduate"></i></button>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div id="sec-dash" class="container app-sec">
+    <h1>Welcome, <span id="welcome-name" style="color:var(--accent)">Scholar</span>! 👋</h1>
+    <p id="live-date" style="opacity:0.5;margin-bottom:26px;"></p>
+    <div class="grid">
+      <div class="glass-card tool-card" onclick="showSec('missions')"><i class="fas fa-tasks"></i><h3>Missions</h3><p>Assignments & Gold</p></div>
+      <div class="glass-card tool-card" onclick="showSec('flashcards')"><i class="fas fa-layer-group"></i><h3>Flash Cards</h3><p>Create & Review</p></div>
+      <div class="glass-card tool-card" onclick="showSec('quiz')"><i class="fas fa-brain"></i><h3>Daily Quiz</h3><p>AI Questions</p></div>
+      <div class="glass-card tool-card" onclick="showSec('achievements')"><i class="fas fa-trophy"></i><h3>Achievements</h3><p>Badges & Milestones</p></div>
+      <div class="glass-card tool-card" onclick="showSec('analytics')"><i class="fas fa-chart-bar"></i><h3>Analytics</h3><p>Grade Comparison</p></div>
+      <div class="glass-card tool-card" onclick="showSec('track')"><i class="fas fa-clock"></i><h3>Study Track</h3><p>Time Consistency</p></div>
+      <div class="glass-card tool-card" onclick="showSec('predictor')"><i class="fas fa-exclamation-triangle"></i><h3>Delay Risk</h3><p>Lifestyle Check</p></div>
+      <div class="glass-card tool-card" onclick="showSec('manual')"><i class="fas fa-book-open"></i><h3>User Manual</h3><p>How to Use</p></div>
+    </div>
+
+    <!-- 50 TIPS with pagination -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:36px 0 18px;">
+      <h2>AI Productivity Tips</h2>
+      <span id="tips-counter" style="font-size:0.82rem;opacity:0.55;"></span>
+    </div>
+    <div class="grid" id="tips-grid"></div>
+    <div class="tips-nav">
+      <button id="tips-prev" onclick="changeTipsPage(-1)">◀ Previous</button>
+      <span class="tips-page-info" id="tips-page-info"></span>
+      <button id="tips-next" onclick="changeTipsPage(1)">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- MISSIONS -->
+  <div id="sec-missions" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Mission Control Center</div>
+    <p class="page-sub">Add tasks → upload proof → earn gold</p>
+    <div class="grid2">
+      <div class="glass-card">
+        <label>Mission Name</label><input type="text" id="ms-name" placeholder="e.g. Physics Assignment">
+        <label>Hours Needed</label><input type="number" id="ms-hrs" placeholder="e.g. 10" min="1">
+        <label>Deadline</label><input type="date" id="ms-date">
+        <button onclick="addMission()" style="width:100%;margin-top:14px;">DEPLOY MISSION</button>
+        <p style="font-size:0.7rem;opacity:0.4;margin-top:9px;text-align:center;">⚠️ Upload proof to mark complete</p>
+      </div>
+      <div id="mission-feed" style="max-height:500px;overflow-y:auto;"></div>
+    </div>
+    <input type="file" id="proof-input" accept="image/*,.pdf,.doc,.docx" style="display:none" onchange="handleProof(event)">
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div id="sec-flashcards" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Flash Cards</div>
+    <p class="page-sub">Create cards, flip to test memory, earn Gold for reviews</p>
+    <div class="grid2" style="align-items:start;">
+      <div class="glass-card">
+        <h3 style="margin-bottom:14px;font-size:1rem;">📖 Review</h3>
+        <div id="fc-empty" style="text-align:center;opacity:0.4;padding:38px 0;">No cards yet. Add one →</div>
+        <div id="fc-viewer" class="hidden">
+          <div class="fc-scene" id="fc-scene" onclick="flipCard()">
+            <div class="fc-inner" id="fc-inner">
+              <div class="fc-front"><span class="card-label">Question</span><span class="card-text" id="fc-q-disp">—</span></div>
+              <div class="fc-back"><span class="card-label">Answer</span><span class="card-text" id="fc-a-disp">—</span></div>
+            </div>
+          </div>
+          <p style="text-align:center;font-size:0.72rem;opacity:0.4;margin-bottom:10px;">👆 Tap card to flip</p>
+          <div class="fc-nav">
+            <button onclick="fcPrev()" style="padding:8px 18px;font-size:0.8rem;">◀ Prev</button>
+            <span class="fc-count" id="fc-count">1 / 1</span>
+            <button onclick="fcNext()" style="padding:8px 18px;font-size:0.8rem;">Next ▶</button>
+          </div>
+          <button onclick="markReviewed()" style="width:100%;margin-top:12px;background:linear-gradient(45deg,var(--green),#00aa55);padding:11px;">✓ Mark Reviewed (+5 Gold)</button>
+        </div>
+      </div>
+      <div>
+        <div class="glass-card" style="margin-bottom:15px;">
+          <h3 style="margin-bottom:13px;font-size:1rem;">➕ Add Card</h3>
+          <label>Subject</label><input type="text" id="fc-sub" placeholder="e.g. Biology">
+          <label>Question</label><textarea id="fc-q" style="height:62px;" placeholder="What is photosynthesis?"></textarea>
+          <label>Answer</label><textarea id="fc-a" style="height:62px;" placeholder="Process by which plants make food..."></textarea>
+          <button onclick="addFlashcard()" style="width:100%;margin-top:11px;">ADD CARD</button>
+        </div>
+        <div class="glass-card">
+          <h3 style="margin-bottom:11px;font-size:1rem;">📚 Cards (<span id="fc-total">0</span>)</h3>
+          <div class="fc-list" id="fc-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="sec-quiz" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Daily Quiz</div>
+    <p class="page-sub">AI generates 5 questions on your subject — earn gold for correct answers!</p>
+    <div class="grid2" style="align-items:start;">
+      <div class="glass-card">
+        <!-- Setup -->
+        <div id="quiz-setup">
+          <h3 style="margin-bottom:14px;">Choose Subject</h3>
+          <select id="quiz-sub" onchange="toggleCustomSub(this.value)">
+            <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+            <option>Biology</option><option>History</option><option>Geography</option>
+            <option>Computer Science</option><option>English</option><option>Economics</option>
+            <option value="other">✏️ Other (type your own)</option>
+          </select>
+          <div id="custom-sub-wrap" style="display:none;margin-top:8px;">
+            <input type="text" id="custom-sub" placeholder="e.g. Tamil, French, Law, Music..." style="margin:0;">
+          </div>
+          <button onclick="startQuiz()" style="width:100%;margin-top:14px;padding:14px;">🚀 START QUIZ</button>
+          <p style="font-size:0.71rem;opacity:0.38;margin-top:9px;text-align:center;"> AI generates 5 unique questions</p>
+        </div>
+        <!-- Loading -->
+        <div id="quiz-loading" class="hidden" style="text-align:center;padding:38px 0;">
+          <div style="font-size:2rem;margin-bottom:11px;">🤖</div>
+          <p class="loading-dot">Generating quiz</p>
+          <p style="font-size:0.76rem;opacity:0.45;margin-top:7px;">Powered by AI</p>
+        </div>
+        <!-- Questions -->
+        <div id="quiz-panel" class="hidden">
+          <div class="qprog-wrap"><div class="qprog-fill" id="qprog" style="width:0%"></div></div>
+          <p style="font-size:0.73rem;opacity:0.5;margin-bottom:7px;">Question <span id="q-num">1</span> of 5</p>
+          <div class="quiz-q" id="q-text"></div>
+          <div id="q-opts"></div>
+          <div id="q-fb" style="margin-top:13px;font-size:0.82rem;display:none;"></div>
+          <button id="q-next" onclick="nextQ()" style="width:100%;margin-top:15px;display:none;">Next →</button>
+        </div>
+        <!-- Result -->
+        <div id="quiz-result" class="hidden" style="text-align:center;padding:28px 0;">
+          <div class="score-big" id="final-score">0/5</div>
+          <p id="score-msg" style="margin-top:9px;opacity:0.7;font-size:0.85rem;"></p>
+          <p id="score-gold" style="color:var(--gold);font-weight:700;margin-top:12px;font-size:0.9rem;"></p>
+          <button onclick="resetQuiz()" style="margin-top:18px;width:100%;">🔄 Try Again</button>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="glass-card">
+        <h3 style="margin-bottom:15px;font-size:1rem;">📊 Quiz Stats</h3>
+        <div id="quiz-hist" style="font-size:0.82rem;opacity:0.55;text-align:center;padding:18px 0;">No quizzes yet.</div>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;"><span style="font-size:0.79rem;opacity:0.6;">Total Quizzes</span><span style="font-weight:700;" id="qs-total">0</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="font-size:0.79rem;opacity:0.6;">Best Score</span><span style="font-weight:700;color:var(--gold);" id="qs-best">—</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="font-size:0.79rem;opacity:0.6;">Gold Earned</span><span style="font-weight:700;color:var(--gold);" id="qs-gold">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div id="sec-achievements" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Achievements</div>
+    <p class="page-sub">Unlock badges by hitting milestones</p>
+    <div class="badge-grid" id="badge-grid"></div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div id="sec-analytics" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Performance Analytics</div>
+    <div class="grid2">
+      <div class="glass-card">
+        <label>Subject</label><input type="text" id="an-sub" placeholder="e.g. Mathematics">
+        <label>Previous Marks</label><input type="number" id="an-prev" placeholder="60">
+        <label>Current Marks</label><input type="number" id="an-curr" placeholder="85">
+        <button onclick="updateChart()" style="width:100%;margin-top:14px;">COMPARE</button>
+      </div>
+      <div class="chart-wrap"><canvas id="marksChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- STUDY TRACK -->
+  <div id="sec-track" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Study Tracker</div>
+    <div class="grid2">
+      <div class="glass-card">
+        <label>Study Hours Today</label><input type="number" id="tr-hrs" placeholder="e.g. 4" min="0">
+        <button onclick="logStudy()" style="width:100%;margin-top:14px;">LOG PROGRESS</button>
+      </div>
+      <div class="chart-wrap"><canvas id="studyChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="sec-profile" class="container app-sec hidden">
+    <div class="glass-card" style="max-width:560px;margin:0 auto;">
+      <button class="back-btn" onclick="showSec('dash')">← Back</button>
+      <div class="page-title">Scholar Identity</div>
+      <label>Full Name</label><input type="text" id="p-name">
+      <label>University / School</label><input type="text" id="p-inst">
+      <label>Degree / Grade</label><input type="text" id="p-deg" placeholder="e.g. B.Sc Computer Science">
+      <label>Academic Goals</label><textarea id="p-goal" style="height:76px;" placeholder="What do you want to achieve this semester?"></textarea>
+      <button onclick="saveProfile()" style="width:100%;margin-top:14px;">SAVE PROFILE</button>
+    </div>
+  </div>
+
+  <!-- DELAY PREDICTOR -->
+  <div id="sec-predictor" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">Delay Risk Checker</div>
+    <div class="grid2">
+      <div class="glass-card">
+        <label>Active Tasks</label><input type="number" id="dp-tasks" placeholder="e.g. 5">
+        <label>Phone Usage (Hrs/day)</label><input type="number" id="dp-screen" placeholder="e.g. 4">
+      </div>
+      <div class="glass-card">
+        <label>Daily Study Goal (Hrs)</label><input type="number" id="dp-study" placeholder="e.g. 6">
+        <label>Sleep Hours</label><input type="number" id="dp-sleep" placeholder="e.g. 7">
+      </div>
+    </div>
+    <button onclick="predictRisk()" style="width:100%;margin-top:18px;padding:15px;">ANALYZE LIFESTYLE</button>
+    <div id="risk-result"></div>
+  </div>
+
+  <!-- USER MANUAL -->
+  <div id="sec-manual" class="container app-sec hidden">
+    <button class="back-btn" onclick="showSec('dash')">← Back</button>
+    <div class="page-title">📖 User Manual</div>
+    <p class="page-sub">Complete guide to every feature in PrepWise AI</p>
+
+    <div class="glass-card" style="margin-bottom:18px;border-left:5px solid var(--accent);">
+      <h3 style="color:var(--accent);margin-bottom:14px;">🚀 Quick Start</h3>
+      <div class="ms-step">
+        <div class="ms-step-item"><div style="font-size:1.6rem;margin-bottom:7px;">1️⃣</div><b style="font-size:0.88rem;">Create Profile</b><p style="font-size:0.72rem;opacity:0.6;margin-top:4px;">Enter name, email & institution on login page</p></div>
+        <div class="ms-step-item"><div style="font-size:1.6rem;margin-bottom:7px;">2️⃣</div><b style="font-size:0.88rem;">Add Missions</b><p style="font-size:0.72rem;opacity:0.6;margin-top:4px;">Add assignments with deadlines to track them</p></div>
+        <div class="ms-step-item"><div style="font-size:1.6rem;margin-bottom:7px;">3️⃣</div><b style="font-size:0.88rem;">Study & Earn</b><p style="font-size:0.72rem;opacity:0.6;margin-top:4px;">Complete quizzes, review cards, log hours</p></div>
+        <div class="ms-step-item"><div style="font-size:1.6rem;margin-bottom:7px;">4️⃣</div><b style="font-size:0.88rem;">Collect Badges</b><p style="font-size:0.72rem;opacity:0.6;margin-top:4px;">Unlock achievements as you hit milestones</p></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+      <div class="manual-section">
+        <h3 style="color:var(--accent);"><i class="fas fa-tasks"></i> Missions</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> Track assignments with deadline risk meter.</p>
+        <ol><li>Click Missions on dashboard</li><li>Enter name, hours needed and deadline</li><li>Click DEPLOY MISSION</li><li>When done, click 📎 Upload Proof and attach a photo or file</li><li>Once proof is uploaded, Mark Done button becomes active</li><li>Click Mark Done to earn Gold</li></ol>
+        <p style="margin-top:9px;font-size:0.78rem;color:var(--pink);">⚠️ Cannot mark done without uploading proof</p>
+        <p style="margin-top:7px;font-size:0.79rem;"><b>Reward:</b> 150 + risk% Gold per mission</p>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--purple);"><i class="fas fa-layer-group"></i> Flash Cards</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> Create study cards and test memory by flipping.</p>
+        <ol><li>Click Flash Cards on dashboard</li><li>Enter subject, question and answer on the right</li><li>Click ADD CARD</li><li>Tap the card on the left to flip it</li><li>Use Prev / Next to browse cards</li><li>Click Mark Reviewed to earn +5 Gold</li></ol>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Tip:</b> Create cards right after every lecture!</p>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--pink);"><i class="fas fa-brain"></i> Daily Quiz</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b>  AI generates 5 MCQ questions on chosen subject.</p>
+        <ol><li>Click Daily Quiz on dashboard</li><li>Select a subject — or choose ✏️ Other and type any subject</li><li>Click START QUIZ</li><li>Select answers for each question</li><li>See score and gold earned at the end</li></ol>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Reward:</b> +20 Gold per correct answer</p>
+        <p style="margin-top:5px;font-size:0.76rem;color:var(--pink);"></p>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--gold);"><i class="fas fa-trophy"></i> Achievements</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> 12 badges. Grey = locked, coloured = earned.</p>
+        <ul>
+          <li>🎯 First Mission — complete 1 mission</li>
+          <li>🔥 On Fire — complete 5 missions</li>
+          <li>🧠 Quiz Rookie — complete 1 quiz</li>
+          <li>⭐ Perfect Score — score 5/5 on a quiz</li>
+          <li>📚 Card Creator — add 1 flashcard</li>
+          <li>🔄 Revision King — review 20 cards</li>
+          <li>💰 Gold Earner — earn 500 Gold</li>
+          <li>👑 Gold Master — earn 2000 Gold</li>
+          <li>🚀 Level 5 — reach Scholar Level 5</li>
+        </ul>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--green);"><i class="fas fa-chart-bar"></i> Analytics</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> Bar chart comparing previous vs current marks.</p>
+        <ol><li>Click Analytics on dashboard</li><li>Enter subject, previous marks, current marks</li><li>Click COMPARE</li><li>Add multiple subjects to see side-by-side growth</li></ol>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Tip:</b> Use after every exam to track improvement.</p>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--accent);"><i class="fas fa-clock"></i> Study Track</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> Logs daily study hours and shows a 7-day chart.</p>
+        <ol><li>Click Study Track on dashboard</li><li>Enter hours studied today</li><li>Click LOG PROGRESS</li><li>Chart updates to show your week</li></ol>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Reward:</b> +8 Gold per hour logged</p>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--pink);"><i class="fas fa-exclamation-triangle"></i> Delay Risk</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> Calculates academic risk from your lifestyle habits.</p>
+        <ol><li>Click Delay Risk on dashboard</li><li>Enter active tasks, phone usage, study goal and sleep hours</li><li>Click ANALYZE LIFESTYLE</li><li>See colour-coded risk score with advice</li></ol>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Guide:</b> 🟢 0–29 Safe &nbsp;🟡 30–59 Moderate &nbsp;🔴 60+ Danger</p>
+      </div>
+      <div class="manual-section">
+        <h3 style="color:var(--accent);"><i class="fas fa-graduation-cap"></i> AI Tutor Chat</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">What:</b> Real AI tutor powered by Groq answering any question.</p>
+        <ol><li>Click the 🎓 blue button at the bottom-right</li><li>Type any question and press Enter or Send</li><li>AI replies with a clear helpful answer</li><li>Click ✕ to close</li></ol>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Ask:</b> Maths, science, coding, history, essay help, exam tips...</p>
+      </div>
+      
+      <div class="manual-section">
+        <h3 style="color:var(--gold);"><i class="fas fa-coins"></i> Gold & Levels</h3>
+        <p style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;"><b style="color:var(--gold);">Ways to earn Gold:</b></p>
+        <ul>
+          <li>✅ Complete mission — 150 + risk% Gold</li>
+          <li>🧠 Correct quiz answer — 20 Gold</li>
+          <li>🃏 Review flashcard — 5 Gold</li>
+          <li>📖 Log study hours — 8 Gold per hour</li>
+        </ul>
+        <p style="margin-top:9px;font-size:0.79rem;"><b>Level Up:</b> Every 500 × level Gold = next level. Watch your 👑 in the nav grow!</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end view-main -->
+
+<!-- AI CHAT -->
+<button id="ai-btn" onclick="toggleAI()"><i class="fas fa-graduation-cap"></i></button>
+<div id="ai-win">
+  <div class="ai-hdr">
+    <div class="ai-dot"></div> PrepWise AI Tutor
+    <button onclick="toggleAI()" style="margin-left:auto;background:transparent;border:none;color:rgba(255,255,255,0.5);font-size:1.1rem;cursor:pointer;padding:0;">✕</button>
+  </div>
+  <div id="ai-feed"></div>
+  <div class="ai-row">
+    <input type="text" id="ai-input" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')askAI()">
+    <button onclick="askAI()">Send</button>
+  </div>
+</div>
+
+<script>
+/* ======================
+   GLOBAL STATE
+====================== */
+let gold=0, lvl=1, missions=[], aiOpen=false;
+let mChart, sChart, sData=[0,0,0,0,0,0,0];
+let flashcards=[], fcIdx=0;
+let quizQs=[], quizIdx=0, quizScore=0;
+let quizStats={total:0,best:0,gold:0};
+let proofMissionId=null;
+let earnedBadges=new Set();
+let completedMissions=0, quizzesDone=0, cardsReviewed=0;
+let tipsPage=0;
+const TIPS_PER_PAGE=10;
+
+/* ======================
+   50 TIPS DATA
+====================== */
+const ALL_TIPS=[
+  {t:"Eat the Frog",p:"Do your hardest task first thing in the morning before anything else."},
+  {t:"Pomodoro 50/10",p:"Work for 50 minutes of deep focus, then take a 10-minute break."},
+  {t:"Active Recall",p:"Test yourself instead of just re-reading notes. Close the book and recall."},
+  {t:"Feynman Method",p:"Teach the topic to an imaginary student. If you can't explain it simply, study more."},
+  {t:"Task Batching",p:"Group similar small tasks like emails and messages and do them all at once."},
+  {t:"Digital Fasting",p:"Keep your phone in another room while studying to eliminate distraction."},
+  {t:"Sleep for Memory",p:"7.5 hours of sleep is required for your brain to store what you studied."},
+  {t:"2-Minute Rule",p:"If a task takes less than 2 minutes, do it immediately instead of planning it."},
+  {t:"Spaced Repetition",p:"Review material after 1 day, 3 days, 7 days and 21 days for lasting memory."},
+  {t:"Mind Mapping",p:"Draw a visual map of topics and their connections instead of linear notes."},
+  {t:"Cornell Notes",p:"Divide your page into notes, cues and summary sections for better retention."},
+  {t:"One Task at a Time",p:"Multitasking reduces quality by 40%. Focus on one task completely before moving on."},
+  {t:"Study Before Sleep",p:"Reviewing notes 30 minutes before sleep boosts memory consolidation significantly."},
+  {t:"Morning Routine",p:"A consistent morning routine signals your brain that it is time to focus and work."},
+  {t:"Hydration",p:"Drink at least 8 glasses of water a day. Dehydration reduces concentration by 20%."},
+  {t:"Exercise Daily",p:"Even 20 minutes of walking improves focus, mood and long-term memory."},
+  {t:"Break Big Tasks",p:"Split overwhelming projects into small steps. One step done is progress made."},
+  {t:"Weekly Review",p:"Every Sunday, review what you studied and plan the coming week in advance."},
+  {t:"Deadline Pressure",p:"Set your own personal deadlines 2 days before the actual one as a safety buffer."},
+  {t:"Study Group",p:"Discuss topics with classmates. Teaching others solidifies your own understanding."},
+  {t:"Eliminate Noise",p:"Use noise-cancelling headphones or white noise to block distractions while studying."},
+  {t:"Reward Yourself",p:"After completing a tough task, reward yourself with something you enjoy."},
+  {t:"Highlight Sparingly",p:"Highlight only the most important 10%. Over-highlighting loses its purpose."},
+  {t:"Read Actively",p:"Ask yourself questions while reading. What is the main idea? Why does this matter?"},
+  {t:"SQ3R Method",p:"Survey, Question, Read, Recite and Review. A structured way to absorb any textbook."},
+  {t:"Past Papers",p:"Doing past exam papers is the single best exam preparation strategy available."},
+  {t:"Error Log",p:"Keep a book of every mistake you make. Review it before exams to avoid repeating."},
+  {t:"Visualise Success",p:"Spend 2 minutes each morning visualising yourself performing well in your exams."},
+  {t:"Set Clear Goals",p:"Write your academic goals on paper. Specific written goals are 42% more likely to be achieved."},
+  {t:"No All-Nighters",p:"Pulling all-nighters before exams hurts performance. Sleep beats cramming every time."},
+  {t:"Consistent Schedule",p:"Study at the same time every day to train your brain into a productive rhythm."},
+  {t:"Limit Social Media",p:"Set a hard limit of 30 minutes of social media per day during exam season."},
+  {t:"Prioritise with ABC",p:"Label tasks A for must-do, B for should-do, C for nice-to-do and tackle in order."},
+  {t:"Body Doubling",p:"Study in a library or café near others. Human presence boosts focus for many people."},
+  {t:"Read Summaries First",p:"Before reading a chapter, read the summary at the end so you know where it leads."},
+  {t:"Reduce Decision Fatigue",p:"Plan your clothes, meals and schedule the night before to save mental energy for studying."},
+  {t:"Use Mnemonics",p:"Create acronyms or stories to memorise lists, sequences and complex information."},
+  {t:"Practice Testing",p:"Taking practice tests is more effective than any other form of revision."},
+  {t:"Inbox Zero",p:"Clear your email and messages at set times only. Constant notifications kill deep focus."},
+  {t:"Stand While Reading",p:"Standing while reading light material keeps your energy up and prevents drowsiness."},
+  {t:"Interleaving",p:"Switch between different subjects every hour instead of studying one subject all day."},
+  {t:"Implementation Intentions",p:"Say 'I will study maths at 5pm in my room' not just 'I will study maths today'."},
+  {t:"No Phone at Desk",p:"Simply having your phone visible on the desk reduces cognitive capacity even when off."},
+  {t:"Deep Work Blocks",p:"Schedule at least one 2-hour uninterrupted deep work session every single day."},
+  {t:"Question Everything",p:"After reading a section ask: What is the key point? How does this connect to what I know?"},
+  {t:"Vocabulary Building",p:"Learn 5 new subject-specific words every day. Strong vocabulary accelerates understanding."},
+  {t:"Gratitude Practice",p:"Writing 3 things you are grateful for each morning reduces anxiety and improves focus."},
+  {t:"Progress Journaling",p:"Write 3 sentences each evening about what you learned today. It reinforces memory deeply."},
+  {t:"Avoid Procrastination",p:"Start any task for just 2 minutes. Starting is the hardest part — momentum builds naturally."},
+  {t:"Review Your Why",p:"When motivation fades, revisit your reasons for studying. Purpose restores energy instantly."}
+];
+
+/* ======================
+   BADGES
+====================== */
+const BADGES=[
+  {id:"m1",  emoji:"🎯",name:"First Mission",  desc:"Complete 1 mission",    check:()=>completedMissions>=1},
+  {id:"m5",  emoji:"🔥",name:"On Fire",         desc:"Complete 5 missions",   check:()=>completedMissions>=5},
+  {id:"m10", emoji:"💪",name:"Mission Hero",    desc:"Complete 10 missions",  check:()=>completedMissions>=10},
+  {id:"q1",  emoji:"🧠",name:"Quiz Rookie",     desc:"Complete 1 quiz",       check:()=>quizzesDone>=1},
+  {id:"q5",  emoji:"🎓",name:"Quiz Master",     desc:"Complete 5 quizzes",    check:()=>quizzesDone>=5},
+  {id:"qp",  emoji:"⭐",name:"Perfect Score",   desc:"Score 5/5 on a quiz",   check:()=>quizStats.best>=5},
+  {id:"c1",  emoji:"📚",name:"Card Creator",    desc:"Add 1 flashcard",       check:()=>flashcards.length>=1},
+  {id:"c10", emoji:"🃏",name:"Card Collector",  desc:"Create 10 flashcards",  check:()=>flashcards.length>=10},
+  {id:"r20", emoji:"🔄",name:"Revision King",   desc:"Review 20 cards",       check:()=>cardsReviewed>=20},
+  {id:"g500",emoji:"💰",name:"Gold Earner",     desc:"Earn 500 Gold",         check:()=>gold>=500},
+  {id:"g2k", emoji:"👑",name:"Gold Master",     desc:"Earn 2000 Gold",        check:()=>gold>=2000},
+  {id:"l5",  emoji:"🚀",name:"Level 5",         desc:"Reach Level 5",         check:()=>lvl>=5},
+];
+
+/* ======================
+   NAV
+====================== */
+function navView(id){
+  document.querySelectorAll('.view-section').forEach(v=>v.classList.remove('view-active'));
+  document.getElementById(id).classList.add('view-active');
+}
+function showSec(id){
+  document.querySelectorAll('.app-sec').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('sec-'+id).classList.remove('hidden');
+  if(id==='achievements') renderBadges();
+}
+
+/* ======================
+   LOGIN
+====================== */
+function handleLogin(){
+  const name=document.getElementById('log-name').value.trim();
+  if(!name){alert('Please enter your name');return;}
+  document.getElementById('welcome-name').innerText=name;
+  document.getElementById('p-name').value=name;
+  document.getElementById('live-date').innerText=new Date().toDateString();
+  navView('view-main');
+  showSec('dash');
+  document.getElementById('ai-btn').style.display='flex';
+  initCharts();
+  renderBadges();
+  renderTips();
+  toast('Access Authorized','Welcome '+name+'! Study smart 🎯');
+  addBotMsg("Hi! I'm your PrepWise AI Tutor 👋 Ask me anything — maths, science, coding, history, languages and more!");
+}
+
+/* ======================
+   TOAST
+====================== */
+function toast(title,msg,color){
+  const box=document.getElementById('toast-box');
+  const el=document.createElement('div');
+  el.className='toast';
+  if(color) el.style.borderLeftColor=color;
+  el.innerHTML='<b>'+title+'</b><br><small>'+msg+'</small>';
+  box.appendChild(el);
+  setTimeout(()=>el.remove(),4500);
+}
+
+/* ======================
+   GOLD & LEVEL
+====================== */
+function addGold(amount){
+  gold+=amount;
+  document.getElementById('user-gold').innerText=gold;
+  if(gold>=lvl*500){lvl++;document.getElementById('user-lvl').innerText=lvl;toast('LEVEL UP! 👑','You reached Level '+lvl+'!','var(--gold)');}
+  checkBadges();
+}
+
+/* ======================
+   50 TIPS PAGINATION
+====================== */
+function renderTips(){
+  const grid=document.getElementById('tips-grid');
+  const start=tipsPage*TIPS_PER_PAGE;
+  const end=Math.min(start+TIPS_PER_PAGE,ALL_TIPS.length);
+  const totalPages=Math.ceil(ALL_TIPS.length/TIPS_PER_PAGE);
+  grid.innerHTML='';
+  for(let i=start;i<end;i++){
+    const tip=ALL_TIPS[i];
+    const div=document.createElement('div');
+    div.className='tip-item';
+    div.innerHTML='<div class="tip-num">TIP '+(i+1)+'</div><h4>'+tip.t+'</h4><p>'+tip.p+'</p>';
+    grid.appendChild(div);
+  }
+  document.getElementById('tips-page-info').innerText='Page '+(tipsPage+1)+' of '+totalPages;
+  document.getElementById('tips-counter').innerText='Showing '+(start+1)+'–'+end+' of '+ALL_TIPS.length+' tips';
+  document.getElementById('tips-prev').disabled=tipsPage===0;
+  document.getElementById('tips-prev').style.opacity=tipsPage===0?'0.4':'1';
+  document.getElementById('tips-next').disabled=tipsPage>=totalPages-1;
+  document.getElementById('tips-next').style.opacity=tipsPage>=totalPages-1?'0.4':'1';
+}
+function changeTipsPage(dir){
+  const totalPages=Math.ceil(ALL_TIPS.length/TIPS_PER_PAGE);
+  tipsPage=Math.max(0,Math.min(tipsPage+dir,totalPages-1));
+  renderTips();
+  document.getElementById('tips-grid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ======================
+   MISSIONS
+====================== */
+function addMission(){
+  const name=document.getElementById('ms-name').value.trim();
+  const hrs=parseInt(document.getElementById('ms-hrs').value);
+  const date=document.getElementById('ms-date').value;
+  if(!name||!hrs||!date){alert('Please fill all mission fields');return;}
+  const timeLeft=(new Date(date)-new Date())/3600000;
+  const risk=Math.min(Math.round((hrs/Math.max(timeLeft,1))*100),100);
+  missions.push({id:Date.now(),name,hrs,risk,done:false,proof:null,proofName:null});
+  renderMissions();
+  document.getElementById('ms-name').value='';
+  document.getElementById('ms-hrs').value='';
+  if(risk>70) toast('⚠️ High Risk','"'+name+'" risks delay!','var(--pink)');
+  else toast('Mission Added','"'+name+'" deployed. Risk: '+risk+'%');
+}
+function renderMissions(){
+  const feed=document.getElementById('mission-feed');
+  feed.innerHTML='';
+  if(!missions.length){feed.innerHTML='<p style="opacity:0.38;text-align:center;margin-top:20px;">No missions yet.</p>';return;}
+  missions.forEach(m=>{
+    const color=m.risk>65?'var(--pink)':(m.risk>40?'#fbbf24':'var(--green)');
+    const card=document.createElement('div');
+    card.className='mission-card';
+    card.style.borderLeftColor=color;
+    card.innerHTML=
+      '<div style="flex:1;">'+
+        '<div class="m-name" style="'+(m.done?'text-decoration:line-through;opacity:0.4':'')+'">'+(m.name)+'</div>'+
+        '<div class="m-meta">'+m.hrs+' hrs • Risk: '+m.risk+'%</div>'+
+        (m.proof?'<span class="proof-badge">✅ '+m.proofName+'</span>':'<span style="font-size:0.69rem;color:var(--pink);opacity:0.85;">⚠️ Upload proof to complete</span>')+
+      '</div>'+
+      '<div class="m-actions">'+
+        (!m.done?'<button class="proof-btn" onclick="triggerProof('+m.id+')">📎 '+(m.proof?'Change':'Upload Proof')+'</button>':'')+
+        '<button class="done-btn" onclick="finishMission('+m.id+')" '+(m.done||!m.proof?'disabled':'')+'>'+
+          (m.done?'✓ Done':'Mark Done')+
+        '</button>'+
+      '</div>';
+    feed.appendChild(card);
+  });
+}
+function triggerProof(id){proofMissionId=id;document.getElementById('proof-input').click();}
+function handleProof(e){
+  const file=e.target.files[0];
+  if(!file||!proofMissionId) return;
+  const task=missions.find(x=>x.id===proofMissionId);
+  if(!task) return;
+  task.proof=true;task.proofName=file.name;
+  renderMissions();
+  toast('Proof Uploaded ✅','"'+file.name+'" attached','var(--green)');
+  e.target.value='';
+}
+function finishMission(id){
+  const task=missions.find(x=>x.id===id);
+  if(!task||task.done) return;
+  if(!task.proof){toast('Proof Required','Upload proof first!','var(--pink)');return;}
+  task.done=true;
+  const reward=150+task.risk;
+  completedMissions++;
+  addGold(reward);
+  renderMissions();
+  checkBadges();
+  toast('🎉 Mission Complete!','+'+reward+' Gold earned!','var(--green)');
+}
+
+/* ======================
+   FLASHCARDS
+====================== */
+function addFlashcard(){
+  const sub=document.getElementById('fc-sub').value.trim();
+  const q=document.getElementById('fc-q').value.trim();
+  const a=document.getElementById('fc-a').value.trim();
+  if(!q||!a){alert('Enter both question and answer');return;}
+  flashcards.push({id:Date.now(),sub:sub||'General',q,a,reviewed:false});
+  document.getElementById('fc-q').value='';
+  document.getElementById('fc-a').value='';
+  fcIdx=flashcards.length-1;
+  renderFCList();showFCViewer();checkBadges();
+  toast('Card Added!','"'+q.slice(0,30)+'..." added','var(--accent)');
+}
+function renderFCList(){
+  const list=document.getElementById('fc-list');
+  document.getElementById('fc-total').innerText=flashcards.length;
+  list.innerHTML='';
+  if(!flashcards.length){list.innerHTML='<p style="opacity:0.38;font-size:0.79rem;text-align:center;">No cards yet</p>';return;}
+  flashcards.forEach((c,i)=>{
+    const div=document.createElement('div');div.className='fc-item';
+    div.innerHTML='<div><div style="font-size:0.8rem;font-weight:600;">'+c.q.slice(0,42)+(c.q.length>42?'...':'')+'</div><div style="font-size:0.72rem;opacity:0.55;">'+c.sub+' • '+(c.reviewed?'✓ Reviewed':'Pending')+'</div></div><button class="fc-del" onclick="deleteCard('+c.id+')">✕</button>';
+    list.appendChild(div);
+  });
+}
+function deleteCard(id){flashcards=flashcards.filter(c=>c.id!==id);if(fcIdx>=flashcards.length)fcIdx=Math.max(0,flashcards.length-1);renderFCList();showFCViewer();}
+function showFCViewer(){
+  const empty=document.getElementById('fc-empty');const viewer=document.getElementById('fc-viewer');
+  if(!flashcards.length){empty.classList.remove('hidden');viewer.classList.add('hidden');return;}
+  empty.classList.add('hidden');viewer.classList.remove('hidden');
+  const c=flashcards[fcIdx];
+  document.getElementById('fc-q-disp').innerText=c.q;
+  document.getElementById('fc-a-disp').innerText=c.a;
+  document.getElementById('fc-count').innerText=(fcIdx+1)+' / '+flashcards.length;
+  document.getElementById('fc-scene').classList.remove('flipped');
+}
+function flipCard(){document.getElementById('fc-scene').classList.toggle('flipped');}
+function fcNext(){if(!flashcards.length)return;fcIdx=(fcIdx+1)%flashcards.length;showFCViewer();}
+function fcPrev(){if(!flashcards.length)return;fcIdx=(fcIdx-1+flashcards.length)%flashcards.length;showFCViewer();}
+function markReviewed(){
+  if(!flashcards.length)return;
+  flashcards[fcIdx].reviewed=true;cardsReviewed++;
+  addGold(5);renderFCList();checkBadges();
+  toast('Reviewed! +5 Gold','Card '+(fcIdx+1)+' marked reviewed','var(--green)');
+  fcNext();
+}
+
+/* ======================
+   QUIZ
+====================== */
+function toggleCustomSub(val){
+  const wrap=document.getElementById('custom-sub-wrap');
+  wrap.style.display=val==='other'?'block':'none';
+  if(val!=='other') document.getElementById('custom-sub').value='';
+}
+async function startQuiz(){
+  const sel=document.getElementById('quiz-sub').value;
+  let subject=sel;
+  if(sel==='other'){
+    subject=document.getElementById('custom-sub').value.trim();
+    if(!subject){alert('Please type your subject name!');return;}
+  }
+  document.getElementById('quiz-setup').classList.add('hidden');
+  document.getElementById('quiz-loading').classList.remove('hidden');
+  document.getElementById('quiz-panel').classList.add('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  const prompt='Generate exactly 5 multiple choice quiz questions about "'+subject+'" for a student.\nReturn ONLY a valid JSON array with no markdown, no explanation, no extra text.\nFormat:\n[{"question":"...","options":["A","B","C","D"],"correct":0}]\n"correct" is the 0-based index of the correct answer. Make questions clear and educational.';
+  try{
+    const raw=await callGemini(prompt);
+    const clean=raw.replace(/```json|```/g,'').trim();
+    quizQs=JSON.parse(clean);
+    if(!Array.isArray(quizQs)||quizQs.length<1) throw new Error('Bad response');
+    quizIdx=0;quizScore=0;
+    document.getElementById('quiz-loading').classList.add('hidden');
+    document.getElementById('quiz-panel').classList.remove('hidden');
+    showQ();
+  }catch(e){
+    document.getElementById('quiz-loading').classList.add('hidden');
+    document.getElementById('quiz-setup').classList.remove('hidden');
+    toast('Quiz Error','Could not load quiz: '+e.message,'var(--pink)');
+  }
+}
+function showQ(){
+  const q=quizQs[quizIdx];
+  document.getElementById('q-num').innerText=quizIdx+1;
+  document.getElementById('qprog').style.width=((quizIdx/5)*100)+'%';
+  document.getElementById('q-text').innerText=q.question;
+  const opts=document.getElementById('q-opts');opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');btn.className='quiz-opt';btn.textContent=opt;
+    btn.onclick=()=>selectAns(i);opts.appendChild(btn);
+  });
+  document.getElementById('q-fb').style.display='none';
+  document.getElementById('q-next').style.display='none';
+}
+function selectAns(chosen){
+  const q=quizQs[quizIdx];
+  const opts=document.querySelectorAll('.quiz-opt');
+  const fb=document.getElementById('q-fb');
+  opts.forEach(b=>b.onclick=null);
+  opts[q.correct].classList.add('correct');
+  if(chosen===q.correct){
+    quizScore++;opts[chosen].classList.add('correct');
+    fb.innerHTML='<span style="color:var(--green)">✅ Correct! +20 Gold</span>';addGold(20);
+  }else{
+    opts[chosen].classList.add('wrong');opts[q.correct].classList.add('reveal');
+    fb.innerHTML='<span style="color:var(--pink)">❌ Wrong.</span> Correct: <b>'+q.options[q.correct]+'</b>';
+  }
+  fb.style.display='block';
+  const nb=document.getElementById('q-next');nb.style.display='block';
+  nb.innerText=quizIdx<4?'Next Question →':'See Results 🎉';
+}
+function nextQ(){quizIdx++;if(quizIdx>=quizQs.length){showResult();return;}showQ();}
+function showResult(){
+  document.getElementById('quiz-panel').classList.add('hidden');
+  document.getElementById('quiz-result').classList.remove('hidden');
+  document.getElementById('qprog').style.width='100%';
+  document.getElementById('final-score').innerText=quizScore+'/'+quizQs.length;
+  const msgs=['Keep practising! 📖','Good effort! 👍','Solid work! ✨','Great job! 🌟','Excellent! 🔥','Perfect! 🏆'];
+  document.getElementById('score-msg').innerText=msgs[Math.min(quizScore,5)];
+  document.getElementById('score-gold').innerText='💰 '+quizScore*20+' Gold earned';
+  quizzesDone++;quizStats.total++;
+  if(quizScore>quizStats.best)quizStats.best=quizScore;
+  quizStats.gold+=quizScore*20;
+  document.getElementById('qs-total').innerText=quizStats.total;
+  document.getElementById('qs-best').innerText=quizStats.best>0?quizStats.best+'/5':'—';
+  document.getElementById('qs-gold').innerText=quizStats.gold;
+  document.getElementById('quiz-hist').innerHTML='<div style="font-size:0.82rem;">Last: <b style="color:var(--gold)">'+quizScore+'/'+quizQs.length+'</b></div>';
+  checkBadges();toast('Quiz Done!','Score: '+quizScore+'/'+quizQs.length+' • +'+(quizScore*20)+' Gold','var(--gold)');
+}
+function resetQuiz(){quizQs=[];quizIdx=0;quizScore=0;document.getElementById('quiz-result').classList.add('hidden');document.getElementById('quiz-setup').classList.remove('hidden');}
+
+/* ======================
+   BADGES
+====================== */
+function checkBadges(){
+  let newBadge=false;
+  BADGES.forEach(b=>{if(!earnedBadges.has(b.id)&&b.check()){earnedBadges.add(b.id);newBadge=true;toast('🏆 Badge Unlocked!','"'+b.name+'"','var(--gold)');}});
+  document.getElementById('user-badges').innerText=earnedBadges.size;
+  if(newBadge) renderBadges();
+}
+function renderBadges(){
+  const grid=document.getElementById('badge-grid');if(!grid)return;grid.innerHTML='';
+  BADGES.forEach(b=>{
+    const earned=earnedBadges.has(b.id);
+    const div=document.createElement('div');div.className='badge-card'+(earned?' earned':'');
+    div.innerHTML='<span class="badge-emoji">'+b.emoji+'</span><div class="badge-name">'+b.name+'</div><div class="badge-desc">'+b.desc+'</div>';
+    grid.appendChild(div);
+  });
+}
+
+/* ======================
+   ANALYTICS
+====================== */
+let marksData={labels:[],prev:[],curr:[]};
+function updateChart(){
+  const sub=document.getElementById('an-sub').value.trim();
+  const prev=parseFloat(document.getElementById('an-prev').value);
+  const curr=parseFloat(document.getElementById('an-curr').value);
+  if(!sub||isNaN(prev)||isNaN(curr)){alert('Fill all fields');return;}
+  marksData.labels.push(sub);marksData.prev.push(prev);marksData.curr.push(curr);
+  if(mChart){mChart.data.labels=marksData.labels;mChart.data.datasets[0].data=marksData.prev;mChart.data.datasets[1].data=marksData.curr;mChart.update();}
+  document.getElementById('an-sub').value='';document.getElementById('an-prev').value='';document.getElementById('an-curr').value='';
+  toast('Chart Updated',sub+': '+prev+' → '+curr);
+}
+
+/* ======================
+   STUDY TRACK
+====================== */
+function logStudy(){
+  const hrs=parseFloat(document.getElementById('tr-hrs').value);
+  if(isNaN(hrs)||hrs<0){alert('Enter valid hours');return;}
+  sData.shift();sData.push(hrs);
+  if(sChart){sChart.data.datasets[0].data=sData;sChart.update();}
+  addGold(Math.round(hrs*8));
+  toast('Logged!',hrs+' hrs • +'+(Math.round(hrs*8))+' Gold','var(--accent)');
+  document.getElementById('tr-hrs').value='';
+}
+
+/* ======================
+   CHARTS INIT
+====================== */
+function initCharts(){
+  mChart=new Chart(document.getElementById('marksChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:[],datasets:[{label:'Previous',data:[],backgroundColor:'rgba(255,0,122,0.7)',borderRadius:8},{label:'Current',data:[],backgroundColor:'rgba(0,210,255,0.7)',borderRadius:8}]},
+    options:{responsive:true,plugins:{legend:{position:'top'}}}
+  });
+  sChart=new Chart(document.getElementById('studyChart').getContext('2d'),{
+    type:'line',
+    data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{label:'Hours',data:sData,borderColor:'#00d2ff',backgroundColor:'rgba(0,210,255,0.1)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:'#00d2ff'}]},
+    options:{responsive:true,scales:{y:{beginAtZero:true,max:14}}}
+  });
+}
+
+/* ======================
+   RISK PREDICTOR
+====================== */
+function predictRisk(){
+  const tasks=parseFloat(document.getElementById('dp-tasks').value)||0;
+  const screen=parseFloat(document.getElementById('dp-screen').value)||0;
+  const study=parseFloat(document.getElementById('dp-study').value)||1;
+  const sleep=parseFloat(document.getElementById('dp-sleep').value)||7;
+  const score=Math.max(0,Math.min(100,Math.round((tasks*8)+(screen*12)-(study*10)-((sleep-5)*8))));
+  let color,label,advice;
+  if(score<30){color='var(--green)';label='LOW RISK 🟢';advice='Excellent lifestyle! Keep it up.';}
+  else if(score<60){color='#fbbf24';label='MODERATE RISK 🟡';advice='Reduce screen time and add one more study hour daily.';}
+  else{color='var(--pink)';label='HIGH RISK 🔴';advice='Urgent! Cut screen time, improve sleep and study consistency.';}
+  document.getElementById('risk-result').innerHTML='<div class="risk-box" style="border-color:'+color+';color:'+color+'"><div class="risk-score">'+score+'%</div><div style="font-size:1rem;opacity:0.85;margin-top:7px;">'+label+'</div><p style="margin-top:12px;color:white;font-size:0.82rem;opacity:0.8;">'+advice+'</p></div>';
+}
+
+/* ======================
+   PROFILE
+====================== */
+function saveProfile(){toast('Profile Saved','Scholar identity updated!','var(--green)');}
+
+/* ======================
+   AI CHAT
+====================== */
+function toggleAI(){aiOpen=!aiOpen;const w=document.getElementById('ai-win');aiOpen?w.classList.add('open'):w.classList.remove('open');}
+function addBotMsg(t){const f=document.getElementById('ai-feed');const e=document.createElement('div');e.className='msg-bot';e.textContent=t;f.appendChild(e);f.scrollTop=f.scrollHeight;}
+function addUserMsg(t){const f=document.getElementById('ai-feed');const e=document.createElement('div');e.className='msg-user';e.textContent=t;f.appendChild(e);f.scrollTop=f.scrollHeight;}
+async function askAI(){
+  const inp=document.getElementById('ai-input');
+  const msg=inp.value.trim();if(!msg)return;
+  addUserMsg(msg);inp.value='';addBotMsg('⏳ Thinking...');
+  try{
+    const reply=await callGemini('You are PrepWise AI, a friendly helpful student tutor. Answer any academic question clearly and encouragingly. Keep answers concise.\n\nStudent question: '+msg);
+    const f=document.getElementById('ai-feed');if(f.lastChild)f.lastChild.remove();
+    addBotMsg(reply);
+  }catch(e){
+    const f=document.getElementById('ai-feed');if(f.lastChild)f.lastChild.remove();
+    addBotMsg('Error: '+e.message+'. Please check your Gemini API key in app.py.');
+  }
+}
+
+/* ======================
+   GEMINI API CALL (via Flask)
+====================== */
+async function callGemini(prompt){
+  const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt})});
+  const data=await res.json();
+  if(data.error) throw new Error(data.error);
+  return data.reply;
+}
+</script>
+</body>
+</html>
